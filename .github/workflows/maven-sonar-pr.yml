@@ -156,7 +156,7 @@ jobs:
       # sonar-project.properties from pull request is ignored, trusted copy is used
       - name: Sonar analysis
         if: steps.pr.outputs.sha
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@v9
         with:
           projectBaseDir: pr
           args: >

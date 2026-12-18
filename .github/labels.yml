@@ -53,6 +53,10 @@
   description: This doesn't seem right.
   color: cfd3d7
 
+- name: skip-changelog
+  description: Pull request is not listed in release notes.
+  color: cfd3d7
+
 - name: question
   description: Further information is requested.
   color: e8df45

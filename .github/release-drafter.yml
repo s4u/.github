@@ -38,6 +38,10 @@ categories:
     when:
       label: 'invalid'
 
+  - type: 'pre-exclude'
+    when:
+      label: 'skip-changelog'
+
 change-template: '- $TITLE ($NUMBERS) @$AUTHOR'
 
 # merge repeated dependency bumps into one entry

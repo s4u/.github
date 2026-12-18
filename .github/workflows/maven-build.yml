@@ -24,12 +24,12 @@ on:
         type: string
 
       maven-matrix:
-        default: '["3.10.0"]'
+        default: '["3.10.3"]'
         required: false
         type: string
 
       maven-default:
-        default: '3.10.0'
+        default: '3.10.3'
         required: false
         type: string
 

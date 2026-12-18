@@ -45,10 +45,27 @@ jobs:
 
     outputs:
       date-ym: ${{ steps.setup.outputs.date-ym }}
+      java-matrix: ${{ steps.java.outputs.java-matrix }}
+      java-default: ${{ steps.java.outputs.java-default }}
+      java-sonar: ${{ steps.java.outputs.java-sonar }}
 
     steps:
       - id: setup
         uses: s4u/.github/actions/setup@master
+
+      # repository variables JAVA_MATRIX and JAVA_DEFAULT override inputs,
+      # Sonar analysis is done on the highest Java version from matrix
+      - id: java
+        run: |
+          {
+            echo "java-matrix=$(jq -c . <<< "$JAVA_MATRIX")"
+            echo "java-default=$JAVA_DEFAULT"
+            echo "java-sonar=$(jq -r 'max_by(tonumber)' <<< "$JAVA_MATRIX")"
+          } >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+        env:
+          JAVA_MATRIX: ${{ vars.JAVA_MATRIX || inputs.java-matrix }}
+          JAVA_DEFAULT: ${{ vars.JAVA_DEFAULT || inputs.java-default }}
 
   verify:
     name: ${{ matrix.os.label }} jdk-${{ matrix.java }}-${{ matrix.java-dist }} mvn-${{ matrix.maven }}
@@ -70,7 +87,7 @@ jobs:
           - name: macOS-latest
             label: macOS
             can-fail: true
-        java: ${{ fromJSON( inputs.java-matrix ) }}
+        java: ${{ fromJSON( needs.setup.outputs.java-matrix ) }}
         java-dist: ${{ fromJSON( inputs.java-dist-matrix ) }}
         maven: ${{ fromJSON( inputs.maven-matrix ) }}
 
@@ -110,7 +127,7 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         if: >
           matrix.os.name == 'ubuntu-latest'
-          && matrix.java == '17'
+          && matrix.java == needs.setup.outputs.java-sonar
           && matrix.java-dist == fromJSON( inputs.java-dist-matrix )[0]
           && matrix.maven == fromJSON( inputs.maven-matrix )[0]
           && github.repository_owner == 's4u'
@@ -148,7 +165,7 @@ jobs:
     steps:
       - uses: s4u/setup-maven-action@v1.23.0
         with:
-          java-version: ${{ inputs.java-default }}
+          java-version: ${{ needs.setup.outputs.java-default }}
           java-distribution: ${{ inputs.java-dist-default }}
           maven-version: ${{ inputs.maven-default }}
           settings-sonatypeSnapshots: true

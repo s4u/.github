@@ -75,7 +75,7 @@ jobs:
         maven: ${{ fromJSON( inputs.maven-matrix ) }}
 
     steps:
-      - uses: s4u/setup-maven-action@v1.22.0
+      - uses: s4u/setup-maven-action@v1.23.0
         with:
           checkout-fetch-depth: 0
           java-version: ${{ matrix.java }}
@@ -91,6 +91,7 @@ jobs:
               {"sonar.scm.revision": "${{ github.event.pull_request.head.sha }}"}
             ]
           cache-prefix: ${{ needs.setup.outputs.date-ym}}-
+          cache-save: false
           cache-path-add: ~/.sonar/cache
 
       # PRs from forks have no access to secrets,
@@ -145,13 +146,14 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: s4u/setup-maven-action@v1.22.0
+      - uses: s4u/setup-maven-action@v1.23.0
         with:
           java-version: ${{ inputs.java-default }}
           java-distribution: ${{ inputs.java-dist-default }}
           maven-version: ${{ inputs.maven-default }}
           settings-sonatypeSnapshots: true
           cache-prefix: ${{ needs.setup.outputs.date-ym }}-maven-site-
+          cache-save: false
 
       - run: mvn --errors --show-version package site -Dmaven.test.skip=true
  

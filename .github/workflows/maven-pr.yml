@@ -53,7 +53,6 @@ jobs:
       - id: setup
         uses: s4u/.github/actions/setup@master
 
-      # repository variables JAVA_MATRIX and JAVA_DEFAULT override inputs,
       # Sonar analysis is done on the highest Java version from matrix
       - id: java
         run: |
@@ -64,8 +63,8 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
         env:
-          JAVA_MATRIX: ${{ vars.JAVA_MATRIX || inputs.java-matrix }}
-          JAVA_DEFAULT: ${{ vars.JAVA_DEFAULT || inputs.java-default }}
+          JAVA_MATRIX: ${{ inputs.java-matrix }}
+          JAVA_DEFAULT: ${{ inputs.java-default }}
 
   verify:
     name: ${{ matrix.os.label }} jdk-${{ matrix.java }}-${{ matrix.java-dist }} mvn-${{ matrix.maven }}

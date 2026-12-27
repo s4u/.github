@@ -42,7 +42,7 @@ categories:
     when:
       label: 'skip-changelog'
 
-change-template: '- $TITLE ($NUMBERS) @$AUTHOR'
+pr-template: '- $CHANGE_TITLE ($PR_NUMBERS) @$CHANGE_AUTHOR'
 
 # merge repeated dependency bumps into one entry
 group-changes:

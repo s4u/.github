@@ -192,10 +192,6 @@ jobs:
               "id": "sonatype-central-portal", 
               "username": "${env.OSS_USER}", 
               "password": "${env.OSS_PASS}",
-              "configuration": {
-                "njord.publisher": "sonatype-cp",
-                "njord.releaseUrl": "njord:template:release-sca"
-              },
               "repositoryOrigins": [ "https://central.sonatype.com" ]
             }]
           cache-prefix: ${{ needs.setup.outputs.date-ym }}-

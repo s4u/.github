@@ -201,6 +201,8 @@ jobs:
 
       - run: mvn --errors --show-version deploy -Dnjord.enabled=true -Dmaven.test.skip=true
         env:
+          # reset -ntp set by setup-java, show what is uploaded
+          MAVEN_ARGS: ""
           OSS_USER: ${{ secrets.OSS_USER }}
           OSS_PASS: ${{ secrets.OSS_PASS }}
           MAVEN_GPG_KEY: ${{ secrets.MAVEN_GPG_KEY }}
